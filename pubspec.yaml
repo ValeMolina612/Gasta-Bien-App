@@ -1,0 +1,27 @@
+name: gasta_bien
+description: App Gasta Bien - control del presupuesto semanal para estudiantes foráneos.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.6
+  supabase_flutter: ^2.16.0
+  flutter_local_notifications: ^19.5.0
+  flutter_timezone: ^4.1.0
+  timezone: ^0.10.0
+  shared_preferences: ^2.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/puerquito_dorado.png
