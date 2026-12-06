@@ -1,12 +1,5 @@
-# 💙 Gasta Bien
+#  Gasta Bien
 
-**Control del dinero semanal para estudiantes.**
-
-Gasta Bien es una app móvil hecha con Flutter que te ayuda a saber, sin hacer cuentas a mano, cuánto dinero te queda en la semana y en qué se te está yendo. La pensamos para estudiantes foráneos, que reciben su dinero por semana y a mitad de semana ya no saben a dónde se fue.
-
-> Proyecto de la materia **Desarrollo de aplicaciones móviles** · Universidad Tecnológica del Norte de Guanajuato (UTNG) · Dolores Hidalgo, Gto.
-
----
 
 ## ¿Para qué sirve?
 
@@ -23,11 +16,11 @@ Lo que puedes hacer:
 - **Guardar tus datos en la nube** (Supabase) para no perderlos al cerrar la app.
 - **Recibir un recordatorio diario** para que no se te olvide registrar tus gastos.
 
----
 
-## 📸 Así se ve
 
-> Capturas tomadas por el equipo mientras usábamos la app.
+##  Así se ve
+
+> Capturas 
 
 | Bienvenida | Crear cuenta | Resumen |
 |:--:|:--:|:--:|
@@ -47,7 +40,7 @@ Lo que puedes hacer:
 
 ---
 
-## 🧭 Cómo se usa (flujo de pantallas)
+##  Cómo se usa 
 
 ```
 Bienvenida ─┬─ Comenzar ──► Registro ──► Configuración inicial ──► Pantalla principal
@@ -66,7 +59,7 @@ La pantalla principal tiene una barra de navegación abajo:
 
 ---
 
-## 🛠️ Tecnologías
+##  Tecnologías
 
 | Para qué | Qué usamos |
 |---|---|
@@ -77,93 +70,21 @@ La pantalla principal tiene una barra de navegación abajo:
 
 ---
 
-## ✅ Requisitos
 
-Antes de correr el proyecto necesitas:
 
-- [Flutter SDK](https://docs.flutter.dev/get-started/install) instalado (`flutter doctor` sin errores graves).
-- Visual Studio Code con las extensiones de **Flutter** y **Dart**.
-- Para probar en celular: Android Studio con un emulador, o un teléfono Android con **Depuración USB**. Si no tienes, puedes probar en **Microsoft Edge** (web).
-- Una cuenta gratuita de [Supabase](https://supabase.com) (solo si quieres guardar datos en la nube).
 
----
 
-## 🚀 Cómo instalarlo y correrlo
 
-1. **Clona el repositorio**
 
-   ```powershell
-   git clone https://github.com/ValeMolina612/Gasta-Bien-main-main.git
-   cd Gasta-Bien-main-main
-   ```
-
-2. **Descarga las dependencias**
-
-   ```powershell
-   flutter pub get
-   ```
-
-3. **Conecta tu base de datos (opcional, pero recomendado)**
-
-   1. Crea un proyecto en Supabase.
-   2. En **SQL Editor** pega y ejecuta todo el contenido de [`supabase/esquema.sql`](supabase/esquema.sql). Ahí se crean las tablas y los permisos.
-   3. En **Authentication → Sign In / Providers → Email** desactiva **Confirm email**.
-   4. Copia tu **Project URL** y tu **Publishable key** (Project Settings → API Keys) y pégalos en [`lib/config/supabase_config.dart`](lib/config/supabase_config.dart).
-
-   > ⚠️ Usa solo la clave **publishable** (o *anon*). Nunca la *secret* ni la *service_role*.
-
-   Si no pegas nada, la app funciona igual, pero los datos solo viven mientras está abierta.
-
-4. **Ejecuta la app**
-
-   ```powershell
-   flutter run
-   ```
-
-   Elige el dispositivo cuando te lo pida (emulador, teléfono o Edge). También puedes elegirlo directo con `flutter run -d <id>`.
-
-### Probar en Android
-
-```powershell
-flutter doctor
-flutter devices
-flutter run -d <id-del-telefono>
-```
-
-### Generar el APK
-
-```powershell
-flutter build apk --release
-```
-
-El archivo queda en `build\app\outputs\flutter-apk\app-release.apk`.
-
-### iPhone
-
-Para compilar en iPhone se necesita macOS con Xcode: abre `ios/Runner.xcworkspace`, configura el equipo de firma de Apple y ejecuta `flutter run -d <id-del-iphone>`.
-
----
-
-## 🧪 Pruebas
-
-```powershell
-flutter analyze
-flutter test
-```
-
-Las pruebas automáticas revisan la validación de la contraseña, que un gasto realmente baje el dinero disponible, el corte de semana y el formato de las fechas.
-
----
-
-## 🔐 Seguridad
+##  Seguridad
 
 - La contraseña debe tener mínimo 8 caracteres, con mayúscula, minúscula, número y un signo especial.
 - En Supabase cada usuario solo puede ver y modificar **sus propios datos** (políticas RLS).
 - La clave que va en la app es la pública; las claves privadas nunca se suben al repositorio.
 
----
 
-## 📁 Estructura del proyecto
+
+##  Estructura del proyecto
 
 ```
 lib/
@@ -192,7 +113,7 @@ test/                      Pruebas automáticas
 
 ---
 
-## 👥 Equipo
+##  Equipo
 
 | Integrante | Usuario de GitHub | Qué hizo |
 |---|---|---|
@@ -201,15 +122,3 @@ test/                      Pruebas automáticas
 | _Nombre completo_ | _@usuario_ | _…_ |
 
 **Docente:** Anastacio Rodríguez García
-
----
-
-## 🗺️ Lo que sigue
-
-- Publicar la app en Google Play.
-- Gráficas para comparar semanas.
-- Modo oscuro.
-
----
-
-Hecho con cariño (y con poco dinero a mitad de semana) por estudiantes de la UTNG 💙
