@@ -24,7 +24,9 @@ Lo que puedes hacer:
 
 | Bienvenida | Crear cuenta | Resumen |
 |:--:|:--:|:--:|
-| ![Bienvenida](docs/capturas/01-bienvenida.png) | ![Registro](docs/capturas/02-registro.png) | ![Resumen](docs/capturas/03-resumen.png) |
+| ![Bienvenida] <img width="300" height="800" alt="image" src="https://github.com/user-attachments/assets/a67db4e2-4cfd-46ac-abcc-3a3384d78aae" />
+ | ![Registro]<img width="300" height="800" alt="image" src="https://github.com/user-attachments/assets/6aefef24-1968-4cc0-a2fd-be7890b06f56" />
+ | ![Resumen]  |
 
 | Actividades | ¿Sí se gastó? | Gastos |
 |:--:|:--:|:--:|
