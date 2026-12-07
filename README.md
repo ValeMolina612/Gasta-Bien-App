@@ -24,21 +24,26 @@ Lo que puedes hacer:
 
 | Bienvenida | Crear cuenta | Resumen |
 |:--:|:--:|:--:|
-|  <img width="300" height="800" alt="image" src="https://github.com/user-attachments/assets/a67db4e2-4cfd-46ac-abcc-3a3384d78aae" />
- | <img width="300" height="800" alt="image" src="https://github.com/user-attachments/assets/6aefef24-1968-4cc0-a2fd-be7890b06f56" />
- | ![Resumen]  |
+|  <img width="300" height="800" alt="image" src="https://github.com/user-attachments/assets/a67db4e2-4cfd-46ac-abcc-3a3384d78aae" /> |
+ | <img width="300" height="800" alt="image" src="https://github.com/user-attachments/assets/6aefef24-1968-4cc0-a2fd-be7890b06f56" /> |
+ | <img width="615" height="887" alt="image" src="https://github.com/user-attachments/assets/25a19a99-ad3d-4a46-b2e6-26a9712e1a04" />|
 
 | Actividades | ¿Sí se gastó? | Gastos |
 |:--:|:--:|:--:|
-| ![Actividades](docs/capturas/04-actividades.png) | ![Confirmar gasto](docs/capturas/05-confirmar-gasto.png) | ![Gastos](docs/capturas/06-gastos.png) |
+| <img width="617" height="887" alt="image" src="https://github.com/user-attachments/assets/ed6020fd-71d3-4a57-b453-8d856b0ff683" />
+ | <img width="512" height="442" alt="image" src="https://github.com/user-attachments/assets/ea814207-1c7b-45d9-8028-66d087783eea" />
+ | <img width="623" height="886" alt="image" src="https://github.com/user-attachments/assets/71d280a4-e00e-41d6-b73e-fa5888d8fb14" />|
 
 | Gastos hormiga | Ahorro | Historial de semanas |
 |:--:|:--:|:--:|
-| ![Hormiga](docs/capturas/07-hormiga.png) | ![Ahorro](docs/capturas/08-ahorro.png) | ![Historial](docs/capturas/09-historial.png) |
+|<img width="620" height="882" alt="image" src="https://github.com/user-attachments/assets/656fd21f-0e6f-4ff0-9c1b-07b381b02004" />
+| <img width="621" height="885" alt="image" src="https://github.com/user-attachments/assets/5dbea213-a70e-4bf5-bab5-226c8211e4eb" />
+ | <img width="611" height="280" alt="image" src="https://github.com/user-attachments/assets/75694d22-103c-4c1a-831f-44180fb5894b" />|
 
 | Perfil y recordatorio | Datos en Supabase |
 |:--:|:--:|
-| ![Perfil](docs/capturas/10-perfil.png) | ![Supabase](docs/capturas/11-supabase.png) |
+| <img width="617" height="890" alt="image" src="https://github.com/user-attachments/assets/ac048c52-9fc1-44ff-981b-1f6693d9cbe4" />
+ | <img width="1916" height="955" alt="image" src="https://github.com/user-attachments/assets/45b5bb20-7e47-4a90-a7e1-a35f452144d1" />|
 
 ---
 
@@ -115,12 +120,5 @@ test/                      Pruebas automáticas
 
 ---
 
-##  Equipo
 
-| Integrante | Usuario de GitHub | Qué hizo |
-|---|---|---|
-| _Nombre completo_ | [@ValeMolina612](https://github.com/ValeMolina612) | _Ej. pantallas, base de datos, README_ |
-| _Nombre completo_ | _@usuario_ | _…_ |
-| _Nombre completo_ | _@usuario_ | _…_ |
-
-**Docente:** Anastacio Rodríguez García
+**MAESTRO:** Anastacio Rodríguez García
