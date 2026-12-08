@@ -72,7 +72,9 @@ jobs:
         run: |
           if [ -f apk/GastaBien.apk ]; then
             cp apk/GastaBien.apk _site/GastaBien.apk
-            SHA=$(cat apk/sha256.txt)
+          fi
+          if [ -f _site/GastaBien.apk ]; then
+            SHA=$(sha256sum _site/GastaBien.apk | cut -d' ' -f1)
             sed -i "s/__SHA256__/$SHA/" _site/index.html
           fi
       - uses: actions/upload-pages-artifact@v3
