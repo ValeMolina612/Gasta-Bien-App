@@ -1,4 +1,4 @@
-# Compila Gasta Bien (APK para Android + versión web) y publica todo en GitHub Pages:
+# Compila la versión web y publica el APK verificado en GitHub Pages:
 #   /            -> página de descarga
 #   /app/        -> la app en el navegador
 #   /GastaBien.apk -> el instalador para Android
@@ -19,34 +19,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  apk:
-    runs-on: ubuntu-latest
-    continue-on-error: true   # si el APK falla, la página web se publica igual
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "21"
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
-      - run: flutter pub get
-      - run: flutter build apk --release
-      - name: Preparar APK y huella SHA-256
-        run: |
-          mkdir -p out
-          cp build/app/outputs/flutter-apk/app-release.apk out/GastaBien.apk
-          sha256sum out/GastaBien.apk | cut -d' ' -f1 > out/sha256.txt
-      - uses: actions/upload-artifact@v4
-        with:
-          name: apk
-          path: out
-
   web:
-    needs: apk
-    if: ${{ always() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -62,17 +35,8 @@ jobs:
           mkdir -p _site
           cp -r landing/* _site/
           cp -r build/web _site/app
-      - name: Descargar APK (si se pudo compilar)
-        continue-on-error: true
-        uses: actions/download-artifact@v4
-        with:
-          name: apk
-          path: apk
-      - name: Agregar APK y huella a la página
+      - name: Agregar huella del APK a la página
         run: |
-          if [ -f apk/GastaBien.apk ]; then
-            cp apk/GastaBien.apk _site/GastaBien.apk
-          fi
           if [ -f _site/GastaBien.apk ]; then
             SHA=$(sha256sum _site/GastaBien.apk | cut -d' ' -f1)
             sed -i "s/__SHA256__/$SHA/" _site/index.html
