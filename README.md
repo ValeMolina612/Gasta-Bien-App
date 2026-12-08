@@ -1,7 +1,7 @@
 #  Gasta Bien
 
 #PUBLICACION DE LA APP 
-https://valemolina612.github.io/Gasta-Bien-main-main/
+https://valemolina612.github.io/Gasta-Bien-App/
 
 ## ¿Para qué sirve?
 
