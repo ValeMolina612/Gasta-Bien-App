@@ -3,139 +3,292 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gasta Bien · Control del dinero semanal</title>
-<meta name="description" content="Gasta Bien te ayuda a saber cuánto dinero te queda en la semana y en qué se te va. Pruébala en el navegador o descarga el APK para Android.">
-<meta name="theme-color" content="#EAF3FC">
+<title>Gasta Bien · Planea. Registra. Ahorra.</title>
+<meta name="description" content="Gasta Bien te dice cuánto te queda en la semana y en qué se te va. Hecha por estudiantes de la UTNG. Descarga el APK para Android o pruébala en el navegador.">
+<meta name="theme-color" content="#EEF5FD">
+<meta property="og:title" content="Gasta Bien · Control del dinero semanal">
+<meta property="og:description" content="Planea. Registra. Ahorra. La app de presupuesto semanal para estudiantes.">
+<meta property="og:type" content="website">
 <link rel="icon" href="app/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#EEF5FD; --bg2:#E1EEFB; --ink:#16304F; --ink2:#46607F; --line:#C9DDF3;
+  --bg:#EEF5FD; --bg2:#DDEBFA; --ink:#14304F; --ink2:#4A6584; --line:#C6DCF2;
   --blue:#2F6DB5; --blue-d:#1F4E8C; --soft:#CFE3F7; --amber:#E0A21B; --card:#FFFFFF;
+  --shadow:0 18px 40px -18px rgba(31,78,140,.35);
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#0F1D2E; --bg2:#14263B; --ink:#EAF3FC; --ink2:#A9C0DA; --line:#25405E;
-         --blue:#7FB2EA; --blue-d:#A9CCF3; --soft:#1E3A5A; --amber:#F0B93A; --card:#162A42; }
+  :root{ --bg:#0E1B2C; --bg2:#13263C; --ink:#EAF3FC; --ink2:#A7BFDA; --line:#24405F;
+         --blue:#7FB2EA; --blue-d:#A9CCF3; --soft:#1C3858; --amber:#F0B93A; --card:#152A43;
+         --shadow:0 18px 40px -18px rgba(0,0,0,.6); }
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px}
-h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.1;margin:0}
-.eyebrow{font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
-header.hero{padding:64px 0 48px;background:linear-gradient(180deg,var(--bg2),var(--bg))}
-.hero h1{font-size:clamp(46px,12vw,84px);font-weight:800;margin:14px 0 14px;color:var(--ink)}
-.hero h1 span{color:var(--blue)}
-.hero p.lead{font-size:20px;color:var(--ink2);max-width:34em;margin:0 0 30px}
+img{max-width:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.08}
+.eyebrow{font-weight:700;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-family:Fraunces,serif;font-weight:800;font-size:22px;text-decoration:none;display:flex;align-items:center;gap:9px}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(160deg,var(--blue),var(--blue-d));display:grid;place-items:center;color:#fff;font:800 17px Fraunces,serif;font-style:normal}
+nav ul{display:none;list-style:none;margin:0;padding:0;gap:26px;font-weight:500;font-size:15.5px}
+nav ul a{text-decoration:none;color:var(--ink2)}
+nav ul a:hover{color:var(--ink)}
+.nav-cta{font-weight:700;font-size:14.5px;text-decoration:none;background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:12px}
+@media(min-width:760px){nav ul{display:flex}}
+
+/* BOTONES */
 .btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 26px;border-radius:16px;font-weight:700;font-size:17px;text-decoration:none;border:2px solid transparent;transition:transform .15s,box-shadow .15s}
-.btn:active{transform:scale(.98)}
-.btn.main{background:var(--ink);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 26px;border-radius:16px;font-weight:700;font-size:17px;text-decoration:none;border:2px solid transparent;transition:transform .18s,box-shadow .18s,background .18s;cursor:pointer;font-family:inherit}
+.btn svg{width:20px;height:20px}
+.btn.main{background:var(--ink);color:var(--bg);box-shadow:var(--shadow)}
+.btn.main:hover{transform:translateY(-2px)}
 .btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
-.btn:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.btn.alt:hover{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
 .btn[aria-disabled="true"]{opacity:.55;pointer-events:none}
-.note{font-size:14px;color:var(--ink2);margin-top:14px}
-section{padding:54px 0;border-top:1px solid var(--line)}
-section h2{font-size:clamp(30px,7vw,42px);margin-bottom:12px}
-section p.sub{color:var(--ink2);margin:0 0 26px}
-.feat{display:grid;gap:14px}
-@media(min-width:640px){.feat{grid-template-columns:1fr 1fr}}
-.feat div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
-.feat b{display:block;font-family:Fraunces,serif;font-size:21px;margin-bottom:4px}
-.feat span{color:var(--ink2);font-size:16px}
-ol.steps{list-style:none;margin:0;padding:0}
-ol.steps li{display:grid;grid-template-columns:54px 1fr;align-items:start;gap:6px;padding:18px 0;border-top:1px solid var(--line)}
+.note{font-size:14.5px;color:var(--ink2);margin:14px 0 0}
+
+/* HERO */
+.hero{position:relative;padding:46px 0 70px;background:radial-gradient(900px 420px at 85% -10%,var(--soft),transparent 70%),linear-gradient(180deg,var(--bg2),var(--bg))}
+.hero .wrap{display:grid;gap:44px;align-items:center}
+@media(min-width:900px){.hero .wrap{grid-template-columns:1.08fr .92fr}.hero{padding:76px 0 96px}}
+.hero h1{font-size:clamp(54px,13vw,104px);font-weight:800;letter-spacing:-.02em;margin:14px 0 6px}
+.hero h1 span{color:var(--blue)}
+.hero h2{font-size:clamp(22px,5vw,30px);font-weight:600;color:var(--ink);margin-bottom:14px}
+.tag{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px;padding:0;list-style:none}
+.tag li{font-weight:700;font-size:13.5px;padding:6px 13px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--blue-d)}
+.lead{font-size:19px;color:var(--ink2);max-width:30em;margin:0 0 28px}
+
+/* TELÉFONO */
+.phones{position:relative;display:flex;justify-content:center;min-height:430px}
+.phone{width:220px;aspect-ratio:9/19;border-radius:34px;background:#0c1626;padding:9px;box-shadow:var(--shadow),0 0 0 2px rgba(255,255,255,.06) inset;position:relative;flex:none}
+.phone::before{content:"";position:absolute;top:14px;left:50%;width:62px;height:16px;border-radius:99px;background:#0c1626;transform:translateX(-50%);z-index:2}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:26px;display:block;background:var(--card)}
+.phones .phone:nth-child(1){transform:rotate(-6deg) translate(34px,26px);z-index:1}
+.phones .phone:nth-child(2){transform:rotate(5deg) translate(-34px,-8px)}
+@media(max-width:420px){.phone{width:170px}.phones{min-height:340px}.phones .phone:nth-child(1){transform:rotate(-6deg) translate(24px,20px)}.phones .phone:nth-child(2){transform:rotate(5deg) translate(-24px,-6px)}}
+
+/* SECCIONES */
+section.s{padding:84px 0}
+section.s + section.s{border-top:1px solid var(--line)}
+.head{max-width:34em;margin-bottom:38px}
+.head h2{font-size:clamp(32px,7vw,48px);margin:10px 0 12px}
+.head p{color:var(--ink2);margin:0;font-size:18px}
+
+/* PASOS */
+.how{display:grid;gap:16px;counter-reset:p}
+@media(min-width:800px){.how{grid-template-columns:repeat(3,1fr)}}
+.how div{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 24px 26px}
+.how div::before{counter-increment:p;content:counter(p);font:800 56px/1 Fraunces,serif;color:var(--amber);display:block;margin-bottom:10px}
+.how b{display:block;font:700 22px Fraunces,serif;margin-bottom:6px}
+.how span{color:var(--ink2)}
+
+/* FUNCIONES */
+.feat{display:grid;gap:16px}
+@media(min-width:620px){.feat{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.feat{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 24px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.ico{width:48px;height:48px;border-radius:14px;background:var(--soft);display:grid;place-items:center;margin-bottom:16px;color:var(--blue-d)}
+.ico svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:22px;margin-bottom:6px}
+.card p{margin:0;color:var(--ink2);font-size:16.5px}
+
+/* GALERÍA */
+.gal-wrap{margin:0 -22px}
+.gal{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 22px 28px;scrollbar-width:thin}
+.gal figure{margin:0;flex:0 0 auto;scroll-snap-align:center;text-align:center;width:210px}
+.gal .phone{width:210px;transform:none!important}
+.gal h3{font-size:19px;margin:16px 0 2px}
+.gal figcaption{font-size:14.5px;color:var(--ink2)}
+@media(min-width:900px){.gal figure,.gal .phone{width:230px}}
+
+/* INSTALAR */
+.tabs{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+.tab{font:700 15.5px "DM Sans",sans-serif;padding:11px 20px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink2);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.panel[hidden]{display:none}
+ol.steps{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:22px}
+ol.steps li{display:grid;grid-template-columns:62px 1fr;align-items:center;padding:20px 22px;border-top:1px solid var(--line)}
 ol.steps li:first-child{border-top:0}
-ol.steps .n{font-family:Fraunces,serif;font-weight:800;font-size:42px;line-height:1;color:var(--amber)}
-.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 18px;margin:0 -20px}
-.shots figure{margin:0;flex:0 0 min(62vw,250px);scroll-snap-align:start}
-.shots img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);background:var(--card);display:block}
-.shots figcaption{font-size:14px;color:var(--ink2);margin-top:8px;text-align:center}
-.hash{background:var(--ink);color:var(--bg);border-radius:18px;padding:20px}
-.hash small{display:block;color:var(--amber);font-weight:700;letter-spacing:.1em;margin-bottom:8px}
-.hash code{display:block;font:15px/1.5 ui-monospace,Consolas,monospace;word-break:break-all}
-.hash button{margin-top:14px;background:var(--amber);color:#16304F;border:0;border-radius:10px;padding:10px 16px;font:700 15px "DM Sans",sans-serif;cursor:pointer}
-pre.cmd{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;overflow-x:auto;font:14.5px ui-monospace,Consolas,monospace;margin:12px 0 0}
-footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--ink2);font-size:15px}
+ol.steps .n{font:800 42px/1 Fraunces,serif;color:var(--amber)}
+.panel .btns{margin-top:22px}
+
+/* HUELLA */
+.hash{background:var(--ink);color:var(--bg);border-radius:22px;padding:26px}
+.hash small{display:block;color:var(--amber);font-weight:700;letter-spacing:.12em;margin-bottom:10px}
+.hash code{display:block;font:15.5px/1.55 ui-monospace,Consolas,monospace;word-break:break-all}
+.hash button{margin-top:16px;background:var(--amber);color:#14304F;border:0;border-radius:11px;padding:11px 18px;font:700 15px "DM Sans",sans-serif;cursor:pointer}
+pre.cmd{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;overflow-x:auto;font:14.5px ui-monospace,Consolas,monospace;margin:12px 0 0}
+
+/* FAQ */
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0 22px;margin-bottom:12px}
+summary{cursor:pointer;font:700 19px Fraunces,serif;padding:20px 0;list-style:none;display:flex;justify-content:space-between;gap:14px}
+summary::after{content:"+";color:var(--blue);font-size:26px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 20px;color:var(--ink2)}
+
+/* CTA + FOOTER */
+.cta{text-align:center;background:linear-gradient(160deg,var(--blue-d),var(--blue));color:#fff;border-radius:30px;padding:56px 24px}
+.cta h2{font-size:clamp(32px,7vw,46px);margin-bottom:12px}
+.cta p{opacity:.9;margin:0 0 26px}
+.cta .btns{justify-content:center}
+.cta .btn.main{background:#fff;color:#14304F}
+.cta .btn.alt{color:#fff;border-color:#fff}
+.cta .btn.alt:hover{background:#fff;color:#14304F}
+footer{padding:40px 0 60px;color:var(--ink2);font-size:15px;text-align:center}
 footer a{color:var(--blue);font-weight:700}
+
+/* APARICIÓN AL HACER SCROLL */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<header class="hero">
+<nav>
   <div class="wrap">
-    <div class="eyebrow">Control del dinero semanal</div>
-    <h1>Gasta <span>Bien</span></h1>
-    <p class="lead">Sabe cuánto te queda en la semana y en qué se te va, sin hacer cuentas a mano. Hecha por estudiantes de la UTNG para estudiantes.</p>
-    <div class="btns">
-      <a class="btn main" id="btn-apk" href="GastaBien.apk" download>Descargar para Android</a>
-      <a class="btn alt" href="app/">Probar en el navegador</a>
+    <a class="logo" href="#top"><i>G</i>Gasta Bien</a>
+    <ul>
+      <li><a href="#funciones">Funciones</a></li>
+      <li><a href="#capturas">Capturas</a></li>
+      <li><a href="#instalar">Instalar</a></li>
+      <li><a href="#preguntas">Preguntas</a></li>
+    </ul>
+    <a class="nav-cta" href="#instalar">Descargar</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Control del dinero semanal</div>
+      <h1>Gasta <span>Bien</span></h1>
+      <h2>Tu dinero de la semana, bajo control</h2>
+      <ul class="tag"><li>Planea</li><li>Registra</li><li>Ahorra</li></ul>
+      <p class="lead">Sabe cuánto te queda y en qué se te va, sin hacer cuentas a mano. Hecha por estudiantes de la UTNG, para estudiantes que reciben su dinero por semana.</p>
+      <div class="btns">
+        <a class="btn main" id="btn-apk" href="GastaBien.apk" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+          Descargar para Android
+        </a>
+        <a class="btn alt" href="app/">Abrir en el navegador</a>
+      </div>
+      <p class="note" id="apk-note">Versión 1.0.0 · Gratis · Android 7.0 o superior</p>
     </div>
-    <p class="note" id="apk-note">Versión 1.0.0 · Android 7.0 o superior</p>
+    <div class="phones" aria-hidden="true">
+      <div class="phone"><img alt="" src="https://github.com/user-attachments/assets/a67db4e2-4cfd-46ac-abcc-3a3384d78aae"></div>
+      <div class="phone"><img alt="" src="https://github.com/user-attachments/assets/25a19a99-ad3d-4a46-b2e6-26a9712e1a04"></div>
+    </div>
   </div>
 </header>
 
-<section>
+<section class="s" id="como">
   <div class="wrap">
-    <h2>Qué puedes hacer</h2>
-    <p class="sub">Todo lo que necesitas para llegar al domingo con dinero.</p>
+    <div class="head rv">
+      <div class="eyebrow">Así funciona</div>
+      <h2>Tres pasos para llegar al domingo con dinero</h2>
+      <p>Sin hojas de cálculo ni cuentas complicadas.</p>
+    </div>
+    <div class="how rv">
+      <div><b>Define tu semana</b><span>Dile a la app cuánto dinero tienes y ella calcula cuánto puedes gastar por día.</span></div>
+      <div><b>Planea y registra</b><span>Anota tus actividades y gastos. Cuando algo se gasta, la app te pregunta cuánto y lo descuenta.</span></div>
+      <div><b>Cierra y compara</b><span>Al terminar la semana guardas el historial y ves cómo te fue frente a las anteriores.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="funciones">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="eyebrow">Funciones</div>
+      <h2>Todo lo que necesitas, nada de relleno</h2>
+      <p>Seis herramientas pensadas para el día a día de un estudiante.</p>
+    </div>
     <div class="feat">
-      <div><b>Saldo y gasto diario</b><span>Ve cuánto te queda y cuánto puedes gastar por día.</span></div>
-      <div><b>Actividades</b><span>Planea tus salidas y confirma si de verdad se gastó.</span></div>
-      <div><b>Gastos hormiga</b><span>Detecta esos cafés y antojos chiquitos que sí pesan.</span></div>
-      <div><b>Ahorro con meta</b><span>Aportaciones, retiros y progreso hacia tu meta.</span></div>
-      <div><b>Cierre de semana</b><span>Guarda el historial y compara cómo te fue.</span></div>
-      <div><b>Recordatorio diario</b><span>Un aviso para que no olvides registrar tus gastos.</span></div>
+      <article class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h13a1 1 0 0 1 1 1v2"/><path d="M3 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1"/></svg></div><h3>Saldo y gasto diario</h3><p>Ve cuánto te queda en la semana y cuánto puedes gastar cada día sin pasarte.</p></article>
+      <article class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div><h3>Actividades</h3><p>Planea tus salidas con su costo y confirma si de verdad se gastó. El dinero se descuenta solo.</p></article>
+      <article class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="4"/><path d="M12 9V6m-3 8H5m14 0h-4M9.5 10 7 7.5m7.5 2.5L17 7.5M9 16.5 7 19m8-2.5 2 2.5"/></svg></div><h3>Gastos hormiga</h3><p>Detecta esos cafés y antojos chiquitos que sumados pesan, con una pantalla solo para ellos.</p></article>
+      <article class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M5 12H3m18 0h-2"/><circle cx="12" cy="12" r="5"/><path d="M12 9v3l2 1"/></svg></div><h3>Metas de ahorro</h3><p>Pon una meta, aporta o retira y mira tu progreso con una barra clara.</p></article>
+      <article class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 10h18"/></svg></div><h3>Cierre de semana</h3><p>Guarda el historial de cada semana y compara cómo te fue de una a otra.</p></article>
+      <article class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div><h3>Nube y recordatorios</h3><p>Tus datos se guardan en tu cuenta para no perderlos, y un aviso diario te recuerda registrar.</p></article>
     </div>
   </div>
 </section>
 
-<section>
+<section class="s" id="capturas">
   <div class="wrap">
-    <h2>Así se ve</h2>
-    <p class="sub">Capturas reales de la app funcionando.</p>
+    <div class="head rv">
+      <div class="eyebrow">Capturas</div>
+      <h2>¿Qué encontrarás en Gasta Bien?</h2>
+      <p>Capturas reales de la app funcionando. Desliza para ver más.</p>
+    </div>
   </div>
+  <div class="wrap"><div class="gal-wrap"><div class="gal" tabindex="0" aria-label="Galería de capturas">
+    <figure><div class="phone"><img loading="lazy" alt="Pantalla de bienvenida" src="https://github.com/user-attachments/assets/a67db4e2-4cfd-46ac-abcc-3a3384d78aae"></div><h3>Bienvenida</h3><figcaption>Tu punto de partida</figcaption></figure>
+    <figure><div class="phone"><img loading="lazy" alt="Crear cuenta" src="https://github.com/user-attachments/assets/6aefef24-1968-4cc0-a2fd-be7890b06f56"></div><h3>Crear cuenta</h3><figcaption>Con contraseña segura</figcaption></figure>
+    <figure><div class="phone"><img loading="lazy" alt="Resumen de la semana" src="https://github.com/user-attachments/assets/25a19a99-ad3d-4a46-b2e6-26a9712e1a04"></div><h3>Resumen</h3><figcaption>Saldo y en qué se gastó</figcaption></figure>
+    <figure><div class="phone"><img loading="lazy" alt="Actividades" src="https://github.com/user-attachments/assets/ed6020fd-71d3-4a57-b453-8d856b0ff683"></div><h3>Actividades</h3><figcaption>Planea tu semana</figcaption></figure>
+    <figure><div class="phone"><img loading="lazy" alt="Confirmar si se gastó" src="https://github.com/user-attachments/assets/ea814207-1c7b-45d9-8028-66d087783eea"></div><h3>¿Sí se gastó?</h3><figcaption>Confirma y registra el monto</figcaption></figure>
+    <figure><div class="phone"><img loading="lazy" alt="Gastos" src="https://github.com/user-attachments/assets/71d280a4-e00e-41d6-b73e-fa5888d8fb14"></div><h3>Gastos</h3><figcaption>Todo lo que has gastado</figcaption></figure>
+    <figure><div class="phone"><img loading="lazy" alt="Gastos hormiga" src="https://github.com/user-attachments/assets/656fd21f-0e6f-4ff0-9c1b-07b381b02004"></div><h3>Gastos hormiga</h3><figcaption>Los pequeños que suman</figcaption></figure>
+    <figure><div class="phone"><img loading="lazy" alt="Ahorro" src="https://github.com/user-attachments/assets/5dbea213-a70e-4bf5-bab5-226c8211e4eb"></div><h3>Ahorro</h3><figcaption>Meta y progreso</figcaption></figure>
+    <figure><div class="phone"><img loading="lazy" alt="Historial de semanas" src="https://github.com/user-attachments/assets/75694d22-103c-4c1a-831f-44180fb5894b"></div><h3>Historial</h3><figcaption>Semanas cerradas</figcaption></figure>
+    <figure><div class="phone"><img loading="lazy" alt="Perfil y recordatorio" src="https://github.com/user-attachments/assets/ac048c52-9fc1-44ff-981b-1f6693d9cbe4"></div><h3>Perfil</h3><figcaption>Recordatorio diario</figcaption></figure>
+    <figure><div class="phone"><img loading="lazy" alt="Datos guardados en la nube" src="https://github.com/user-attachments/assets/45b5bb20-7e47-4a90-a7e1-a35f452144d1"></div><h3>Datos en la nube</h3><figcaption>Guardados en tu cuenta</figcaption></figure>
+  </div></div></div>
+</section>
+
+<section class="s" id="instalar">
   <div class="wrap">
-    <div class="shots">
-      <figure><img loading="lazy" alt="Bienvenida" src="https://github.com/user-attachments/assets/a67db4e2-4cfd-46ac-abcc-3a3384d78aae"><figcaption>Bienvenida</figcaption></figure>
-      <figure><img loading="lazy" alt="Crear cuenta" src="https://github.com/user-attachments/assets/6aefef24-1968-4cc0-a2fd-be7890b06f56"><figcaption>Crear cuenta</figcaption></figure>
-      <figure><img loading="lazy" alt="Resumen" src="https://github.com/user-attachments/assets/25a19a99-ad3d-4a46-b2e6-26a9712e1a04"><figcaption>Resumen</figcaption></figure>
-      <figure><img loading="lazy" alt="Actividades" src="https://github.com/user-attachments/assets/ed6020fd-71d3-4a57-b453-8d856b0ff683"><figcaption>Actividades</figcaption></figure>
-      <figure><img loading="lazy" alt="¿Sí se gastó?" src="https://github.com/user-attachments/assets/ea814207-1c7b-45d9-8028-66d087783eea"><figcaption>¿Sí se gastó?</figcaption></figure>
-      <figure><img loading="lazy" alt="Gastos" src="https://github.com/user-attachments/assets/71d280a4-e00e-41d6-b73e-fa5888d8fb14"><figcaption>Gastos</figcaption></figure>
-      <figure><img loading="lazy" alt="Gastos hormiga" src="https://github.com/user-attachments/assets/656fd21f-0e6f-4ff0-9c1b-07b381b02004"><figcaption>Gastos hormiga</figcaption></figure>
-      <figure><img loading="lazy" alt="Ahorro" src="https://github.com/user-attachments/assets/5dbea213-a70e-4bf5-bab5-226c8211e4eb"><figcaption>Ahorro</figcaption></figure>
-      <figure><img loading="lazy" alt="Historial de semanas" src="https://github.com/user-attachments/assets/75694d22-103c-4c1a-831f-44180fb5894b"><figcaption>Historial</figcaption></figure>
-      <figure><img loading="lazy" alt="Perfil y recordatorio" src="https://github.com/user-attachments/assets/ac048c52-9fc1-44ff-981b-1f6693d9cbe4"><figcaption>Perfil</figcaption></figure>
-      <figure><img loading="lazy" alt="Datos en Supabase" src="https://github.com/user-attachments/assets/45b5bb20-7e47-4a90-a7e1-a35f452144d1"><figcaption>Datos en la nube</figcaption></figure>
+    <div class="head rv">
+      <div class="eyebrow">Instalación</div>
+      <h2>¿Cómo instalarla?</h2>
+      <p>Elige tu teléfono. En Android se instala con un archivo APK, así que el sistema te pedirá un permiso la primera vez. Es normal con apps que no vienen de Play Store.</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="t-and" aria-selected="true" aria-controls="p-and">Android</button>
+      <button class="tab" role="tab" id="t-ios" aria-selected="false" aria-controls="p-ios">iPhone y navegador</button>
+    </div>
+    <div class="panel" id="p-and" role="tabpanel" aria-labelledby="t-and">
+      <ol class="steps">
+        <li><span class="n">1</span><span>Toca <b>Descargar para Android</b> desde tu celular.</span></li>
+        <li><span class="n">2</span><span>Abre el archivo <b>GastaBien.apk</b> desde la carpeta Descargas.</span></li>
+        <li><span class="n">3</span><span>Si Android lo pide, permite <b>instalar apps de esta fuente</b>.</span></li>
+        <li><span class="n">4</span><span>Pulsa <b>Instalar</b> y abre Gasta Bien. Necesitas Android 7.0 o superior.</span></li>
+      </ol>
+      <div class="btns"><a class="btn main" id="btn-apk2" href="GastaBien.apk" download>Descargar para Android</a></div>
+    </div>
+    <div class="panel" id="p-ios" role="tabpanel" aria-labelledby="t-ios" hidden>
+      <ol class="steps">
+        <li><span class="n">1</span><span>Abre esta página en <b>Safari</b> y toca <b>Abrir en el navegador</b>.</span></li>
+        <li><span class="n">2</span><span>Toca el botón <b>Compartir</b> (el cuadrado con la flecha).</span></li>
+        <li><span class="n">3</span><span>Elige <b>Agregar a pantalla de inicio</b>.</span></li>
+        <li><span class="n">4</span><span>Abre Gasta Bien desde el ícono nuevo, como cualquier otra app.</span></li>
+      </ol>
+      <div class="btns"><a class="btn main" href="app/">Abrir en el navegador</a></div>
     </div>
   </div>
 </section>
 
-<section id="instalar">
+<section class="s" id="huella">
   <div class="wrap">
-    <h2>Cómo instalarla en Android</h2>
-    <p class="sub">Gasta Bien se descarga como archivo APK, así que Android te pedirá un permiso la primera vez. Es normal con apps que no vienen de Play Store.</p>
-    <ol class="steps">
-      <li><span class="n">1</span><span>Toca <b>Descargar para Android</b> desde tu celular.</span></li>
-      <li><span class="n">2</span><span>Abre el archivo <b>GastaBien.apk</b> desde la carpeta Descargas.</span></li>
-      <li><span class="n">3</span><span>Si Android lo pide, permite <b>instalar apps de esta fuente</b>.</span></li>
-      <li><span class="n">4</span><span>Pulsa <b>Instalar</b> y abre Gasta Bien. Necesitas Android 7.0 o superior.</span></li>
-    </ol>
-    <div class="btns" style="margin-top:22px">
-      <a class="btn main" id="btn-apk2" href="GastaBien.apk" download>Descargar para Android</a>
+    <div class="head rv">
+      <div class="eyebrow">Seguridad</div>
+      <h2>Comprueba que el archivo es el original</h2>
+      <p>Esta es la huella SHA-256 de <b>GastaBien.apk</b> en su versión 1.0.0. Si la huella del archivo que descargaste es distinta, no lo instales.</p>
     </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>Comprueba que el archivo es el original</h2>
-    <p class="sub">Esta es la huella SHA-256 de <b>GastaBien.apk</b> en su versión 1.0.0. Si la huella del archivo que descargaste es distinta, no lo instales.</p>
-    <div class="hash">
+    <div class="hash rv">
       <small>SHA-256</small>
       <code id="sha">__SHA256__</code>
       <button type="button" id="copy">Copiar huella</button>
@@ -145,37 +298,80 @@ footer a{color:var(--blue);font-weight:700}
   </div>
 </section>
 
+<section class="s" id="preguntas">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="eyebrow">Preguntas frecuentes</div>
+      <h2>Lo que quizá te estás preguntando</h2>
+    </div>
+    <div class="rv">
+      <details><summary>¿Es gratis?</summary><p>Sí. Gasta Bien es un proyecto escolar y no tiene costo ni anuncios.</p></details>
+      <details><summary>¿Por qué Android me pide un permiso?</summary><p>Porque el instalador se descarga como archivo APK y no desde Play Store. Android avisa con cualquier app que viene de fuera de la tienda. Puedes revisar la huella SHA-256 de arriba para confirmar que es el archivo original.</p></details>
+      <details><summary>¿Mis datos están seguros?</summary><p>Tu cuenta y tus datos se guardan en una base de datos en la nube, protegidos para que cada persona solo pueda ver y modificar lo suyo. Tu contraseña pide mínimo 8 caracteres, con mayúscula, minúscula, número y un signo.</p></details>
+      <details><summary>¿Puedo usarla sin instalar nada?</summary><p>Sí. Toca <b>Abrir en el navegador</b> y funciona desde cualquier celular o computadora.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="s" style="border-top:0;padding-top:20px">
+  <div class="wrap">
+    <div class="cta rv">
+      <h2>Empieza esta semana con el dinero bajo control</h2>
+      <p>Descárgala o pruébala ahora mismo desde el navegador.</p>
+      <div class="btns">
+        <a class="btn main" href="#instalar">Descargar para Android</a>
+        <a class="btn alt" href="app/">Abrir en el navegador</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
-    Proyecto de Desarrollo de aplicaciones móviles · UTNG, Dolores Hidalgo, Gto.<br>
-    <a href="https://github.com/ValeMolina612/Gasta-Bien-main-main">Ver el código en GitHub</a>
+    © 2026 Gasta Bien · Proyecto de Desarrollo de aplicaciones móviles, UTNG, Dolores Hidalgo, Gto.<br>
+    <a href="https://github.com/ValeMolina612/Gasta-Bien-main-main">Ver en GitHub</a>
   </div>
 </footer>
 
 <script>
 (function(){
-  var sha = document.getElementById('sha');
-  var pendiente = sha.textContent.indexOf('__') === 0;
-  if (pendiente) {
-    sha.textContent = 'Se publica junto con el APK.';
-    document.getElementById('copy').hidden = true;
-  }
-  document.getElementById('copy').addEventListener('click', function(){
-    if (navigator.clipboard) navigator.clipboard.writeText(sha.textContent).then(function(){
-      document.getElementById('copy').textContent = 'Copiada';
-    });
+  // Huella: si el APK aún no se publicó, se avisa en lugar de mostrar el marcador.
+  var sha = document.getElementById('sha'), copy = document.getElementById('copy');
+  if (sha.textContent.indexOf('__') === 0) { sha.textContent = 'Se publica junto con el APK.'; copy.hidden = true; }
+  copy.addEventListener('click', function(){
+    if (navigator.clipboard) navigator.clipboard.writeText(sha.textContent).then(function(){ copy.textContent = 'Copiada'; });
   });
-  // Si el APK todavía no está publicado, el botón lo avisa en lugar de dar un error 404.
-  fetch('GastaBien.apk', {method:'HEAD'}).then(function(r){
-    if (!r.ok) throw 0;
-  }).catch(function(){
+
+  // Si el APK no existe todavía, los botones lo avisan en vez de dar un error 404.
+  fetch('GastaBien.apk', {method:'HEAD'}).then(function(r){ if (!r.ok) throw 0; }).catch(function(){
     ['btn-apk','btn-apk2'].forEach(function(id){
       var b = document.getElementById(id);
       b.setAttribute('aria-disabled','true'); b.removeAttribute('download'); b.removeAttribute('href');
       b.textContent = 'APK en preparación';
     });
-    document.getElementById('apk-note').textContent = 'El APK se está preparando. Mientras, puedes probar la app en el navegador.';
+    document.getElementById('apk-note').textContent = 'El APK se está preparando. Mientras, puedes abrir la app en el navegador.';
   });
+
+  // Pestañas Android / iPhone
+  var tabs = [['t-and','p-and'],['t-ios','p-ios']];
+  tabs.forEach(function(par){
+    document.getElementById(par[0]).addEventListener('click', function(){
+      tabs.forEach(function(o){
+        var sel = o[0] === par[0];
+        document.getElementById(o[0]).setAttribute('aria-selected', sel);
+        document.getElementById(o[1]).hidden = !sel;
+      });
+    });
+  });
+
+  // Aparición suave al hacer scroll
+  var els = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.12});
+    els.forEach(function(el){ io.observe(el); });
+  } else { els.forEach(function(el){ el.classList.add('in'); }); }
 })();
 </script>
 </body>
