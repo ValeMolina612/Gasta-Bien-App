@@ -1,5 +1,7 @@
-# Compila Gasta Bien para web y la publica en GitHub Pages
-# cada vez que se hace push a la rama principal.
+# Compila Gasta Bien (APK para Android + versión web) y publica todo en GitHub Pages:
+#   /            -> página de descarga
+#   /app/        -> la app en el navegador
+#   /GastaBien.apk -> el instalador para Android
 name: Publicar en GitHub Pages
 
 on:
@@ -17,28 +19,68 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  apk:
     runs-on: ubuntu-latest
+    continue-on-error: true   # si el APK falla, la página web se publica igual
     steps:
       - uses: actions/checkout@v4
-
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
+      - run: flutter pub get
+      - run: flutter build apk --release
+      - name: Preparar APK y huella SHA-256
+        run: |
+          mkdir -p out
+          cp build/app/outputs/flutter-apk/app-release.apk out/GastaBien.apk
+          sha256sum out/GastaBien.apk | cut -d' ' -f1 > out/sha256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: out
 
-      - name: Instalar dependencias
-        run: flutter pub get
-
-      - name: Compilar version web
-        run: flutter build web --release --base-href "/${{ github.event.repository.name }}/"
-
+  web:
+    needs: apk
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Compilar la versión web
+        run: flutter build web --release --base-href "/${{ github.event.repository.name }}/app/"
+      - name: Armar el sitio
+        run: |
+          mkdir -p _site
+          cp -r landing/* _site/
+          cp -r build/web _site/app
+      - name: Descargar APK (si se pudo compilar)
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: apk
+          path: apk
+      - name: Agregar APK y huella a la página
+        run: |
+          if [ -f apk/GastaBien.apk ]; then
+            cp apk/GastaBien.apk _site/GastaBien.apk
+            SHA=$(cat apk/sha256.txt)
+            sed -i "s/__SHA256__/$SHA/" _site/index.html
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: build/web
+          path: _site
 
   deploy:
-    needs: build
+    needs: web
     runs-on: ubuntu-latest
     environment:
       name: github-pages
