@@ -1,6 +1,7 @@
-#  Gasta Bien
+# Gasta Bien
 
-#PUBLICACION DE LA APP 
+## Publicación de la app
+
 https://valemolina612.github.io/Gasta-Bien-App/
 
 ## ¿Para qué sirve?
@@ -143,7 +144,7 @@ test/                      Pruebas automáticas
 ---
 
 
-**MAESTRO:** Anastacio Rodríguez García
+**Maestro:** Anastacio Rodríguez García
 
 ---
 
