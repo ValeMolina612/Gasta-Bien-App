@@ -135,8 +135,8 @@ lib/
     ├── savings_tab.dart    checklist_tab.dart   management_screens.dart
 supabase/
 └── esquema.sql            Tablas, permisos y seguridad de la base de datos
-docs/
-└── capturas/              Capturas de pantalla de la app
+landing/                   Página de descarga de la app (GitHub Pages)
+assets/                    Imágenes de la app
 test/                      Pruebas automáticas
 ```
 
