@@ -78,6 +78,33 @@ La pantalla principal tiene una barra de navegación abajo:
 
 
 
+##  Cómo correrlo
+
+Necesitas tener instalado Flutter (con Dart 3 o más nuevo). Desde la carpeta del proyecto:
+
+```
+flutter pub get
+flutter run
+```
+
+Para correr las pruebas automáticas:
+
+```
+flutter test
+```
+
+Para armar el APK de Android:
+
+```
+flutter build apk --release
+```
+
+El APK queda en `build/app/outputs/flutter-apk/app-release.apk`.
+
+La app ya trae en `lib/config/supabase_config.dart` la URL y la clave pública de su proyecto de Supabase. Si quieres usar tu propio proyecto, corre `supabase/esquema.sql` en el SQL Editor de Supabase y cambia esos dos datos en el mismo archivo.
+
+---
+
 ##  Seguridad
 
 - La contraseña debe tener mínimo 8 caracteres, con mayúscula, minúscula, número y un signo especial.
