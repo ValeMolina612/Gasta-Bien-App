@@ -117,3 +117,10 @@ test/                      Pruebas automáticas
 
 
 **MAESTRO:** Anastacio Rodríguez García
+
+---
+
+## Autores
+
+- Jonathan Venancio Aguilar Hernandez ([@venancio377](https://github.com/venancio377))
+- Valeria Molina Rosas ([@ValeMolina612](https://github.com/ValeMolina612))
